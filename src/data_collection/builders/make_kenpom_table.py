@@ -1,3 +1,4 @@
+import pandas as pd
 from src.data_collection.data_maps import DataFrameMap
 from src.data_collection.parsers.scan_kenpom_table import scan_kenpom_table
 from streamlit.typing import UploadedFile
@@ -17,6 +18,15 @@ def make_kenpom_table(
 
     kenpom_df.dropna(
         inplace=True
+    )
+
+    glossary = pd.read_csv("./src/glossaries/ncaab/teams_kenpom.csv")
+
+    kenpom_df["TEAM TR NAME"] = kenpom_df["TEAM KENPOM NAME"].apply(
+        lambda kenpom_name: glossary.loc[
+            kenpom_name == glossary["KENPOM"],
+            "TEAMRANKINGS"
+        ].item()
     )
 
     return DataFrameMap(
