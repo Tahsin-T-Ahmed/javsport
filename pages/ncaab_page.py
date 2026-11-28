@@ -14,8 +14,9 @@ sport_wagers_page.render(
         field_goals_attempted_per_game="https://www.teamrankings.com/ncaa-basketball/stat/field-goals-attempted-per-game",
         field_goals_made_per_game="https://www.teamrankings.com/ncaa-basketball/stat/field-goals-made-per-game",
         free_throws_made_per_game="https://www.teamrankings.com/ncaa-basketball/stat/free-throws-made-per-game",
-        points_per_game="https://www.teamrankings.com/ncaa-basketball/stat/points-per-game",
-        three_pointers_made_per_game="https://www.teamrankings.com/ncaa-basketball/stat/three-pointers-made-per-game"
+        offensive_rebounds_per_game="https://www.teamrankings.com/ncaa-basketball/stat/offensive-rebounds-per-game",
+        opponent_defensive_rebounds_per_game="https://www.teamrankings.com/ncaa-basketball/stat/opponent-defensive-rebounds-per-game",
+        turnovers_per_game="https://www.teamrankings.com/ncaa-basketball/stat/turnovers-per-game"
     ),
     win_trends_url="https://www.teamrankings.com/ncb/trends/win_trends/",
     team_roster_url="https://www.teamrankings.com/ncb/teams/",
