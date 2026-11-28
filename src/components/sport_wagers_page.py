@@ -44,8 +44,13 @@ def render(
         bind="query-params"
     )
 
-    with wagers_tab:
+    with outcomes_tab:
+        outcomes_section.render(
+            sport_key=sport_key,
+            team_roster_url=team_roster_url
+        )
 
+    with wagers_tab:
         metrics_assembler_map = get_metrics_assembler(sport_key)
 
         if metrics_assembler_map["error"]:
@@ -66,12 +71,6 @@ def render(
             metrics_assembler=metrics_assembler
         )
 
-    with outcomes_tab:
-        outcomes_section.render(
-            sport_key=sport_key,
-            team_roster_url=team_roster_url
-        )
-
     if sport_key in st.session_state and "schedule" in st.session_state[sport_key]:
 
         if st.button(
@@ -86,4 +85,4 @@ def render(
 
     footer.render()
 
-    # session_state_preview.write(st.session_state[sport_key]["file_requirements"])
+    # session_state_preview.write(st.session_state[sport_key])
