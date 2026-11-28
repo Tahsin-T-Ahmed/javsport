@@ -1,6 +1,6 @@
 import numpy as np
 import pandas as pd
-from src.components import table
+from src.components import prediction_error_message, table
 from src.services.get_team_a_win_chance import get_team_a_win_chance
 import streamlit as st
 
@@ -36,6 +36,9 @@ def render(
 
     for team_key, team_name in team_names.items():
         if not any(win_trends["TEAM NAME"].str.contains(team_name)):
+            prediction_error_message.render(
+                f"{team_name} not found in ROSTER"
+            )
             return
 
         team_record_row = win_trends.loc[
@@ -78,14 +81,7 @@ def render(
         )
 
         if metrics_map["error"]:
-            st.info(
-                body=f"This match is not worth calculating",
-                icon=":material/thumb_down:"
-            )
-            st.warning(
-                body = f"Why? :red[{metrics_map['error']}]",
-                icon=":material/sentiment_dissatisfied:"
-            )
+            prediction_error_message.render(metrics_map["error"])
             return
 
         metrics_df = metrics_map["content"]
@@ -153,6 +149,12 @@ def render(
 
         team_odds = dict()
         for team_key, team_name in team_names.items():
+            if not any(uploaded_files["market_odds"]["TEAM"].str.contains(team_name)):
+                prediction_error_message.render(
+                    f"{team_name} not found in ODDS"
+                )
+                return
+
             team_odds[team_key] = (
                 uploaded_files["market_odds"].loc[
                     team_name == uploaded_files["market_odds"]["TEAM"],
