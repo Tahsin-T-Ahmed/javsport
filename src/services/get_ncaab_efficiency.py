@@ -3,7 +3,8 @@ from src.data_collection.data_maps import DataFrameMap
 from streamlit.typing import UploadedFile
 
 def get_ncaab_efficiency(
-    file: UploadedFile
+    file: UploadedFile,
+    **kwargs
 ) -> DataFrameMap:
     table_map = make_kenpom_table(file)
 
