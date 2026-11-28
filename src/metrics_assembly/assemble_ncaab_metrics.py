@@ -42,7 +42,7 @@ def assemble_ncaab_metrics(
         ].item()
 
         metrics.loc["special_offense", team_column_key] = str(off_eff)
-        metrics.loc["special_defense", team_column_key] = str(def_eff)
+        metrics.loc["special_defense", team_column_key] = str(0 - float(def_eff))
 
     return DataFrameMap(
         error=None,
