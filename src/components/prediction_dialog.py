@@ -145,7 +145,10 @@ def render(
         elif team_win_chances["b"] > team_win_chances["a"]:
             winning_team_key = "b"
         else:
-            winning_team_key = None
+            prediction_error_message.render(
+                f"JavSport thinks this game will be a tie"
+            )
+            return
 
         team_odds = dict()
         for team_key, team_name in team_names.items():
