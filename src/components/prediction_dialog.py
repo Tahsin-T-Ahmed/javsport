@@ -51,7 +51,11 @@ def render(
         team_full_name = team_roster.loc[
             team_trid == team_roster["TEAM TRID"], 
             "TEAM NAME"
-        ].item()
+        ]
+        if team_full_name.empty:
+            team_full_name = team_name
+        else:
+            team_full_name = team_full_name.item()
 
         team_full_names[team_key] = team_full_name
 
@@ -163,7 +167,14 @@ def render(
                     team_name == uploaded_files["market_odds"]["TEAM"],
                     "PROBABILITY"
                 ]
-            ).item()
+            )
+            if team_odds[team_key].empty:
+                prediction_error_message.render(
+                    f"{team_name} probability value is EMPTY "
+                )
+                return
+            
+            team_odds[team_key] = team_odds[team_key].item()
 
         st.markdown(
             body=f"##### :orange[:material/trophy:] JavSport thinks :violet[{team_full_names[winning_team_key]}] will win :orange[:material/trophy:]",
