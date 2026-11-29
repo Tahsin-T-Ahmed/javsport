@@ -57,21 +57,25 @@ lcol, rcol = st.columns(2)
 with lcol:
     with st.container(border=True):
         founder_intro.render(
-            name="Javy",
+            full_name="Javier Rodriguez",
+            nickname="Javy",
             role="Sports-Betting Connoisseur",
             img_path="./img/javy.png",
             img_caption="Celebrating Tampa Bay's win over NY Yankees",
-            contact="dbookmvp7@gmail.com"
+            contact="dbookmvp7@gmail.com",
+            linkedin_url="https://www.linkedin.com/in/javier-rodriguez-999936452/"
         )
 
 with rcol:
     with st.container(border=True):
         founder_intro.render(
-            name="Tazy",
+            full_name="Tahsin T Ahmed",
+            nickname="Tazy",
             role="Software Developer",
             img_path="./img/tahsin.png",
             img_caption="Makin' all kinds of gains (all kinds)",
-            contact="tahsin.t.ahmed@gmail.com"
+            contact="tahsin.t.ahmed@gmail.com",
+            linkedin_url="https://www.linkedin.com/in/tahsin-t-ahmed/"
         )
 
 footer.render()
