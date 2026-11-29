@@ -58,7 +58,6 @@ with lcol:
     with st.container(border=True):
         founder_intro.render(
             name="Javy",
-            pronunciation="Haa-Vee",
             role="Sports-Betting Connoisseur",
             img_path="./img/javy.png",
             img_caption="Celebrating Tampa Bay's win over NY Yankees",
@@ -69,7 +68,6 @@ with rcol:
     with st.container(border=True):
         founder_intro.render(
             name="Tazy",
-            pronunciation="Tay-Zee",
             role="Software Developer",
             img_path="./img/tahsin.png",
             img_caption="Makin' all kinds of gains (all kinds)",

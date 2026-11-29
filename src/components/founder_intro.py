@@ -2,7 +2,6 @@ import streamlit as st
 
 def render(
     name: str,
-    pronunciation: str,
     role: str,
     img_path: str,
     img_caption: str | None = None,
@@ -11,7 +10,6 @@ def render(
     st.markdown(f"""
         <div style='display:flex; justify-content: space-evenly; align-items: center'>
             <span style='font-size: 2em; color: violet;'>{name}</span>
-            <span style='font-size: 1em; color: gray'>(\"{pronunciation}\")</span>
         </div>
         """,
         unsafe_allow_html=True
