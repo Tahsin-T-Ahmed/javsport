@@ -7,7 +7,7 @@ def get_team_a_win_chance(
     metrics_df: pd.DataFrame,
     league_average: float | str | None = None
 ) -> StringMap:
-    api_url = f"http://127.0.0.1:5000/{sport_key}/predict-team-a-win-chance"
+    api_url = f"https://javsport-shadow.vercel.app/{sport_key}/predict-team-a-win-chance"
     
     metrics_json = metrics_df.to_json()
 
