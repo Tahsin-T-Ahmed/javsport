@@ -13,7 +13,8 @@ def get_team_a_win_chance(
 
     params = dict(
         league_average=league_average,
-        metrics_json=metrics_json
+        metrics_json=metrics_json,
+        sport_key=sport_key
     )
 
     response = None
