@@ -38,11 +38,7 @@ def render(
         icon=sport_icon
     )
 
-    wagers_tab, outcomes_tab = st.tabs(
-        tabs=["Wagers", "Outcomes"],
-        key="section",
-        bind="query-params"
-    )
+    wagers_tab, outcomes_tab = st.tabs(["Wagers", "Outcomes"])
 
     with outcomes_tab:
         outcomes_section.render(
